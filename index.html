@@ -230,6 +230,107 @@ button{font-size:calc(11px*var(--k))}
 .bnav button::first-line{font-size:calc(22px*var(--k))}
 .hero2{padding:calc(22px*var(--k))}.duo .dc{padding:calc(12px*var(--k))}
 #sgb button{width:100%}
+
+/* ===== Build 31 : confort mobile (iPhone) ===== */
+.hadd{display:none}
+html{--cols:5;--hsn:5.4}html[data-ui="s"]{--cols:6;--hsn:6.4}html[data-ui="l"]{--cols:4;--hsn:4.4}
+.sheet>div{overscroll-behavior:contain}
+@media(max-width:699px){
+ html,body{height:100%;overflow:hidden}
+ :root{padding-bottom:0}
+ body{min-height:0;padding-bottom:0;font-size:max(13px,calc(15px*var(--k)))}
+ #app{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none}
+ #app::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+ *{scrollbar-width:none}
+ #app::after{content:'';display:block;height:calc(96px + env(safe-area-inset-bottom,0px))}
+ .hdr{top:0}
+ .hdr .wrap{height:52px}
+ .hdr .logo{font-size:13px}
+ .hadd{display:flex;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;padding:0;border-radius:50%;font-size:22px;line-height:1;letter-spacing:0;flex:none}
+ .hdr #av{margin-left:8px}
+ .fab{display:none!important}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+ /* textes jamais sous 11 px (sauf mini-badges des affiches) */
+ button{font-size:11px;letter-spacing:.05em}
+ .sec{font-size:11px}
+ h2.sec{margin:16px 0 8px}
+ .pb button,.mw>button,.mwb button,.selbar button,.selbar select{font-size:11px}
+ .hero{padding:14px 0 2px}.hero h1{font-size:22px}.hero div{font-size:13px}
+ .hero2{padding:16px;margin-top:10px}.h2t{font-size:22px}
+ /* profil : en-tête plus bas */
+ .ban{height:92px}
+ .top{margin-top:-38px;gap:4px}
+ .av{width:76px;height:76px;font-size:36px}
+ .nm{font-size:20px;margin:0}
+ .top #edit{padding:6px 12px;min-height:32px}
+ .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 4px;margin:10px auto 2px}
+ .stats div{min-width:0;font-size:10px;letter-spacing:0;text-transform:none;line-height:1.2}
+ .stats b{font-size:17px}
+ /* gros boutons Déjà vu / À voir : une ligne basse */
+ .big{gap:8px;margin:6px 0}
+ .big button{flex-direction:row;justify-content:center;gap:8px;padding:10px;min-height:42px;font-size:13px;letter-spacing:.02em}
+ .big small{font-size:13px;opacity:.8}
+ /* onglets Films / Dessins animés / Séries : compacts */
+ .ctabs{gap:6px;margin:8px 0}
+ .ctabs button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 4px;font-size:12.5px;font-weight:700;text-transform:none;letter-spacing:0;white-space:nowrap}
+ .ctabs small{font-size:11.5px}
+ /* barres de filtres : une ligne défilante pour les onglets, puis recherche + tri */
+ .bar{gap:6px;margin:4px 0 6px}
+ .bar .tabs{width:100%;overflow-x:auto;padding-bottom:2px}
+ .bar .tabs button,.chips2 button{flex:none;min-height:34px}
+ .bar button,.bar select{min-height:38px}
+ .bar .fq{flex:1 1 130px;min-width:0;max-width:none;min-height:38px;padding:6px 10px}
+ .bar select{width:auto;max-width:44%}
+ .chips2{gap:6px;padding:2px 0 8px}
+ .chips2 button{padding:6px 12px;font-size:12px;text-transform:none;letter-spacing:0}
+ .tabs{overflow-x:auto}.tabs button{flex:none}
+ .mtab{display:flex}.mtab button{flex:1;padding:10px 4px;font-size:12px;text-transform:none;letter-spacing:0;line-height:1.2}
+ /* grilles : 5 affiches par ligne (6 en Compact, 4 en Grand) */
+ .grid,.grid.f4{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px 5px;padding:8px}
+ .grid:has(.mw){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+ .sheet .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:0;background:none;border:0;box-shadow:none}
+ .po{font-size:10px;padding:3px;line-height:1.15;border-radius:8px}
+ .it{border-radius:8px}
+ .rt{font-size:9px;letter-spacing:0;height:13px;padding-top:2px;white-space:nowrap;overflow:hidden}
+ .rt.big{font-size:26px;height:auto;letter-spacing:3px;overflow:visible}
+ .pt{font-size:8px;font-weight:700;padding:1px 4px;left:2px;top:2px;max-width:calc(100% - 4px);white-space:nowrap;overflow:hidden}
+ html[data-ui="s"] .pt{font-size:7px;padding:1px 3px}
+ .pr{font-size:8px;left:2px;top:17px;padding:0 4px}
+ .pg{font-size:8px;left:2px;top:2px;padding:0 4px}
+ .act{top:17px;right:2px}.act span{font-size:10px;padding:0 2px;line-height:14px}
+ .who{font-size:9px;left:2px;bottom:15px;padding:0 4px}
+ .qv{width:22px;height:22px;font-size:12px;right:2px;bottom:15px}
+ .qv::after{content:'';position:absolute;inset:-5px}
+ .it.sel::after{width:20px;height:20px;right:3px;top:3px;font-size:12px}
+ .fold{margin:0 6px 6px 0}.fold .po{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),3px 3px 0 -1px var(--hd),6px 6px 0 -2px var(--bd)}
+ .in{font-size:11px}
+ /* rangées horizontales : ~5 affiches + aperçu de la suivante */
+ .hs{gap:8px;padding:2px 2px 8px}
+ .hs .it,.cw{flex:0 0 calc((100vw - 28px)/var(--hsn) - 7px)}
+ .cw .it{width:100%}
+ .cap{font-size:11px;line-height:1.2;max-height:2.4em}
+ .pl{flex:0 0 min(290px,80vw)}
+ /* fiches et feuilles */
+ .sheet>.dtl{max-height:88vh;max-height:88dvh}
+ .chips{gap:6px}.chips button{min-height:36px;min-width:40px;font-size:12px}
+ .sn button{min-height:38px}
+ .dcard img{max-height:50vh}
+ .sheet>div{padding-top:14px}
+ .row{flex-wrap:wrap}
+ .mnc button{min-height:44px;font-size:15px}
+ .dtl .tabs button{min-height:36px}
+ /* Match : la carte et les boutons doivent tenir sans défiler */
+ .hero:has(+.mtab)>div{display:none}
+ .hero:has(+.mtab){padding-bottom:0}
+ .dstack{margin:8px auto}
+ .dstack .dcard{padding:10px;gap:6px}
+ .dstack .dcard.top img{width:auto;max-width:100%;max-height:40vh;max-height:40dvh;margin:0 auto;object-fit:contain}
+ .dstack .dcard .dti{font-size:16px}
+ .dbt{margin-bottom:10px}.dbt button{min-height:46px}
+ /* thèmes : 3 par ligne */
+ .tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .pv{height:56px;padding:8px}.tl{font-size:11px;padding:6px 7px}
+}
 </style>
 </head>
 <body>
@@ -282,7 +383,7 @@ function settingsView(){
     THEMES.filter(function(t){return t[2]===g[1]}).forEach(function(t){
       h+='<div class="tc'+(cur===t[0]?' on':'')+'" data-th="'+t[0]+'"><div class="pv" data-theme="'+t[0]+'"><div class="pc"><i></i><i style="width:45%;background:var(--tx)"></i><b></b></div></div><div class="tl"><span>'+t[1]+'</span>'+(cur===t[0]?'<span style="color:var(--ac)">✓ Actif</span>':'')+'</div></div>'});
     h+='</div>'});
-  var pp=me().plat||[];return h+'<h2 class="sec"><span>Taille de l’interface</span></h2><div class="tabs">'+[['s','Compact'],['n','Normal'],['l','Grand']].map(function(x){return '<button data-ui="'+x[0]+'" class="'+((ls('cd_ui')||'n')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><h2 class="sec"><span>Mes plateformes</span></h2><div class="chips2" style="flex-wrap:wrap">'+PLATS.map(function(x){return '<button data-pl="'+x[0]+'" class="'+(pp.indexOf(x[0])>=0?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><h2 class="sec"><span>Objectif et sauvegarde</span></h2><div class="row"><button id="goal">Objectif annuel : '+(me().goal||50)+'</button><button id="bk">⬇️ Sauvegarder mes données</button></div><h2 class="sec"><span>Données</span></h2><div class="row"><button id="imp">Importer des films (Letterboxd ou liste)</button><button id="rm">Relancer la recherche des affiches</button></div><div class="row" style="margin-top:8px"><button id="cc">Changer mon code</button><button id="rs">Restaurer une sauvegarde</button><input type="file" id="rsf" accept=".json" hidden></div><p style="font-size:11px;margin-top:24px">Version de l’app : 9 déc. 2026 · build 30 (iPhone, sagas, tailles d’interface). Affiches et données : TMDB. Streaming : JustWatch. Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.</p></div>'}
+  var pp=me().plat||[];return h+'<h2 class="sec"><span>Taille de l’interface</span></h2><div class="tabs">'+[['s','Compact'],['n','Normal'],['l','Grand']].map(function(x){return '<button data-ui="'+x[0]+'" class="'+((ls('cd_ui')||'n')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div style="font-size:12px;margin-top:6px">Sur téléphone : 6, 5 ou 4 affiches par ligne.</div><h2 class="sec"><span>Mes plateformes</span></h2><div class="chips2" style="flex-wrap:wrap">'+PLATS.map(function(x){return '<button data-pl="'+x[0]+'" class="'+(pp.indexOf(x[0])>=0?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><h2 class="sec"><span>Objectif et sauvegarde</span></h2><div class="row"><button id="goal">Objectif annuel : '+(me().goal||50)+'</button><button id="bk">⬇️ Sauvegarder mes données</button></div><h2 class="sec"><span>Données</span></h2><div class="row"><button id="imp">Importer des films (Letterboxd ou liste)</button><button id="rm">Relancer la recherche des affiches</button></div><div class="row" style="margin-top:8px"><button id="cc">Changer mon code</button><button id="rs">Restaurer une sauvegarde</button><input type="file" id="rsf" accept=".json" hidden></div><p style="font-size:11px;margin-top:24px">Version de l’app : 13 déc. 2026 · build 31 (iPhone : défilement sans barre, 5 affiches par ligne, en-tête +). Affiches et données : TMDB. Streaming : JustWatch. Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.</p></div>'}
 
 var det={},res=[],pick=null,openId=null,openOwner=null,imp=false,bothList=[];
 function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
@@ -328,7 +429,7 @@ function render(){
   if(!meId||!profiles[meId])return loginView();
   _sc=snap();app.innerHTML=header()+(offline?'<div class="offb">📴 Hors ligne · lecture seule</div>':'')+(page==='home'?homeView():page==='settings'?settingsView():page==='fav'?favView():page==='disc'||page==='match'?matchView():page==='stats'?statsView():page==='lists'?listsView():page==='journal'?journalView():profileView())+bottom()+(menu?menuView():'')+(selMode?'':'<button class="p fab" id="fb">+</button>')+(sheet?sheetView():'')+(imp?importView():'')+(tnOpen?tonightView():'')+(selMode&&page==='profile'?selBar():'')+(saga?sagaView():'')+(openId?detailView():'');rest();if(navAnim){navAnim=false;var _w=[].filter.call(app.querySelectorAll('.wrap'),function(w){return !w.closest('.hdr')})[0];if(_w)_w.classList.add('pgin')}
   bindSaga();var so=$('#sort');if(so){so.value=sort;so.onchange=function(e){sort=e.target.value;render()}}
-  app.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){var d=b.dataset.p;menu=false;selMode=false;selSet={};navAnim=true;if(d==='home')page='home';else if(d==='set')page='settings';else if(d==='fav')page='fav';else if(d==='disc'||d==='match')page='match';else if(d==='stats')page='stats';else if(d==='lists')page='lists';else if(d==='journal')page='journal';else{page='profile';viewId=d==='me'?meId:other().id}render();scrollTo(0,0)}});
+  app.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){var d=b.dataset.p;menu=false;selMode=false;selSet={};navAnim=true;if(d==='home')page='home';else if(d==='set')page='settings';else if(d==='fav')page='fav';else if(d==='disc'||d==='match')page='match';else if(d==='stats')page='stats';else if(d==='lists')page='lists';else if(d==='journal')page='journal';else{page='profile';viewId=d==='me'?meId:other().id}render();scTo(0)}});
   app.querySelectorAll('[data-vs]').forEach(function(b){b.onclick=function(){vsub=b.dataset.vs;render()}});
   app.querySelectorAll('[data-mt]').forEach(function(b){b.onclick=function(){mobTab=b.dataset.mt;render()}});
   app.querySelectorAll('[data-th]').forEach(function(b){b.onclick=function(){setTheme(b.dataset.th);render()}});
@@ -515,11 +616,12 @@ function menuView(){return '<div class="mn" id="mn"><div class="mnc"><button dat
 function bindMenu(){bindExtra();
   ['av','av2'].forEach(function(id){if($('#'+id))$('#'+id).onclick=function(){menu=!menu;render()}});
   if($('#mn'))$('#mn').onclick=function(e){if(e.target.id==='mn'){menu=false;render()}};
-  if($('#hb'))$('#hb').onclick=function(){$('#fb').click()};
+  if($('#hb'))$('#hb').onclick=function(){var f=$('#fb');if(f)f.click()};
+  if($('#hadd'))$('#hadd').onclick=function(){var f=$('#fb');if(f)f.click();else toast('Termine la sélection pour ajouter un titre')};
 }
 function header(){
   var o=other(),mine=(page==='profile'&&viewId===meId)||page==='settings'||menu;
-  return '<div class="hdr"><div class="wrap"><div class="logo" data-p="home"><span class="dots"><i></i><i></i><i></i></span>CINÉ DUO</div><div class="nav"><button data-p="home" class="'+(page==='home'?'on':'')+'">Accueil</button><button data-p="fav" class="'+(page==='fav'?'on':'')+'">Favoris</button><button data-p="match" class="'+(page==='match'?'on':'')+'">💘 Match'+mBadge()+'</button>'+(o?'<button data-p="o" class="'+(page==='profile'&&viewId!==meId?'on':'')+'">'+esc(o.pseudo)+'</button>':'')+'<button data-p="me" class="'+(page==='profile'&&viewId===meId?'on':'')+'">Profil</button></div><span class="mini'+(mine?' ring':'')+'" style="background:'+me().c1+'" id="av">'+esc(me().emoji)+'</span></div></div>'}
+  return '<div class="hdr"><div class="wrap"><div class="logo" data-p="home"><span class="dots"><i></i><i></i><i></i></span>CINÉ DUO</div><div class="nav"><button data-p="home" class="'+(page==='home'?'on':'')+'">Accueil</button><button data-p="fav" class="'+(page==='fav'?'on':'')+'">Favoris</button><button data-p="match" class="'+(page==='match'?'on':'')+'">💘 Match'+mBadge()+'</button>'+(o?'<button data-p="o" class="'+(page==='profile'&&viewId!==meId?'on':'')+'">'+esc(o.pseudo)+'</button>':'')+'<button data-p="me" class="'+(page==='profile'&&viewId===meId?'on':'')+'">Profil</button></div><button class="p hadd" id="hadd" aria-label="Ajouter">+</button><span class="mini'+(mine?' ring':'')+'" style="background:'+me().c1+'" id="av">'+esc(me().emoji)+'</span></div></div>'}
 function bottom(){
   var o=other(),mine=(page==='profile'&&viewId===meId)||page==='settings'||menu;
   return '<div class="bnav"><button data-p="home" class="'+(page==='home'?'on':'')+'">🏠<br>Accueil</button><button data-p="fav" class="'+(page==='fav'?'on':'')+'">⭐<br>Favoris</button><button data-p="match" class="'+(page==='match'?'on':'')+'">💘<br>Match'+mBadge()+'</button>'+(o?'<button data-p="o" class="'+(page==='profile'&&viewId!==meId?'on':'')+'">'+esc(o.emoji)+'<br>'+esc(o.pseudo)+'</button>':'')+'<button data-p="me" class="'+(page==='profile'&&viewId===meId?'on':'')+'">'+esc(me().emoji)+'<br>Profil</button></div>'}
@@ -716,8 +818,11 @@ function bindSwipe(){
     else{el.style.transition='transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .2s';el.style.transform='';el.style.boxShadow='';lr.style.opacity=0;ll.style.opacity=0;if(back)back.style.transform=''}}
   el.onpointerup=end;el.onpointercancel=end}
 var selMode=false,selSet={},_sc=null;
-function snap(){var d=document.querySelector('.sheet>.dtl');return{y:window.scrollY,d:d?d.scrollTop:0,h:[].map.call(document.querySelectorAll('.hs'),function(e){return e.scrollLeft})}}
-function rest(){var c=_sc;if(!c)return;window.scrollTo(0,c.y);var d=document.querySelector('.sheet>.dtl');if(d)d.scrollTop=c.d;[].forEach.call(document.querySelectorAll('.hs'),function(e,k){if(c.h[k])e.scrollLeft=c.h[k]})}
+function scr(){return window.matchMedia&&matchMedia('(max-width:699px)').matches?app:null}
+function scY(){var e=scr();return e?e.scrollTop:window.scrollY}
+function scTo(y){var e=scr();if(e)e.scrollTop=y;else window.scrollTo(0,y)}
+function snap(){var d=document.querySelector('.sheet>.dtl');return{y:scY(),d:d?d.scrollTop:0,h:[].map.call(document.querySelectorAll('.hs'),function(e){return e.scrollLeft})}}
+function rest(){var c=_sc;if(!c)return;scTo(c.y);var d=document.querySelector('.sheet>.dtl');if(d)d.scrollTop=c.d;[].forEach.call(document.querySelectorAll('.hs'),function(e,k){if(c.h[k])e.scrollLeft=c.h[k]})}
 function setPtr(i,n,e){var o={};(i.ses||[]).forEach(function(c,k){var s=k+1;o[s]=s<n?rng(c):(s===n?rng(Math.min(e,c)):[])});i.ew=o}
 function lsSelBulk(){var L=me().lists||[];return '<select id="sl"><option value="">📋 Liste…</option>'+L.map(function(l){return '<option value="'+l.id+'">'+esc(l.n)+'</option>'}).join('')+'<option value="__new">+ Nouvelle liste…</option></select>'}
 function selBar(){
