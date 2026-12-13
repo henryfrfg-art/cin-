@@ -331,6 +331,37 @@ html{--cols:5;--hsn:5.4}html[data-ui="s"]{--cols:6;--hsn:6.4}html[data-ui="l"]{-
  .tg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .pv{height:56px;padding:8px}.tl{font-size:11px;padding:6px 7px}
 }
+
+/* ===== Build 32 : mobile plus simple, sans mouvement latéral ===== */
+@media(max-width:699px){
+ html,body,#app{touch-action:pan-y;overscroll-behavior-x:none}
+ .hs,.chips2,.tabs,.bar .tabs{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+ .ban{margin:0}
+ /* langage visuel calme : boutons en minuscules, segments arrondis, moins de bruit */
+ button{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+ .bnav button{font-size:11px}
+ .sec,h2.sec{text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--wh);border-bottom:0;margin:20px 0 8px}
+ h2.sec b{font-size:13px;font-weight:600}
+ .hero p,.hero>div{color:var(--tx)}
+ .big{background:var(--hd);border-radius:16px;padding:3px;gap:2px}
+ .big button{background:none;border-radius:13px;min-height:40px;font-size:13px;flex-direction:column;gap:0;padding:6px 4px;letter-spacing:0}
+ .big button.on{background:var(--ac);color:var(--on)}
+ .big small{font-size:12px}
+ .ctabs{background:none}
+ .ctabs button{font-size:13px;min-height:34px;border-radius:999px;background:none;border:1px solid var(--bd)}
+ .ctabs button.on{background:var(--tx);color:var(--bg);border-color:transparent}
+ .tabs button,.chips2 button,.bar button{text-transform:none;letter-spacing:0;font-size:13px}
+ .bar .tabs{background:var(--hd);border-radius:999px;padding:3px;gap:2px}
+ .bar .tabs button{background:none;flex:1;min-height:32px}
+ .bar .tabs button.on{background:var(--card);color:var(--wh)}
+ .top #edit{background:none;border:1px solid var(--bd)}
+ .stats{border:0;background:none;box-shadow:none;padding:6px 0}
+ .stats div{color:var(--tx)}
+ .grid{background:none;border:0;box-shadow:none;padding:0}
+ .hero2{border-radius:20px}
+ .hero2 .row button{font-size:14px;min-height:42px;padding:0 16px}
+ .mtab button{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -383,7 +414,7 @@ function settingsView(){
     THEMES.filter(function(t){return t[2]===g[1]}).forEach(function(t){
       h+='<div class="tc'+(cur===t[0]?' on':'')+'" data-th="'+t[0]+'"><div class="pv" data-theme="'+t[0]+'"><div class="pc"><i></i><i style="width:45%;background:var(--tx)"></i><b></b></div></div><div class="tl"><span>'+t[1]+'</span>'+(cur===t[0]?'<span style="color:var(--ac)">✓ Actif</span>':'')+'</div></div>'});
     h+='</div>'});
-  var pp=me().plat||[];return h+'<h2 class="sec"><span>Taille de l’interface</span></h2><div class="tabs">'+[['s','Compact'],['n','Normal'],['l','Grand']].map(function(x){return '<button data-ui="'+x[0]+'" class="'+((ls('cd_ui')||'n')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div style="font-size:12px;margin-top:6px">Sur téléphone : 6, 5 ou 4 affiches par ligne.</div><h2 class="sec"><span>Mes plateformes</span></h2><div class="chips2" style="flex-wrap:wrap">'+PLATS.map(function(x){return '<button data-pl="'+x[0]+'" class="'+(pp.indexOf(x[0])>=0?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><h2 class="sec"><span>Objectif et sauvegarde</span></h2><div class="row"><button id="goal">Objectif annuel : '+(me().goal||50)+'</button><button id="bk">⬇️ Sauvegarder mes données</button></div><h2 class="sec"><span>Données</span></h2><div class="row"><button id="imp">Importer des films (Letterboxd ou liste)</button><button id="rm">Relancer la recherche des affiches</button></div><div class="row" style="margin-top:8px"><button id="cc">Changer mon code</button><button id="rs">Restaurer une sauvegarde</button><input type="file" id="rsf" accept=".json" hidden></div><p style="font-size:11px;margin-top:24px">Version de l’app : 13 déc. 2026 · build 31 (iPhone : défilement sans barre, 5 affiches par ligne, en-tête +). Affiches et données : TMDB. Streaming : JustWatch. Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.</p></div>'}
+  var pp=me().plat||[];return h+'<h2 class="sec"><span>Taille de l’interface</span></h2><div class="tabs">'+[['s','Compact'],['n','Normal'],['l','Grand']].map(function(x){return '<button data-ui="'+x[0]+'" class="'+((ls('cd_ui')||'n')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div style="font-size:12px;margin-top:6px">Sur téléphone : 6, 5 ou 4 affiches par ligne.</div><h2 class="sec"><span>Mes plateformes</span></h2><div class="chips2" style="flex-wrap:wrap">'+PLATS.map(function(x){return '<button data-pl="'+x[0]+'" class="'+(pp.indexOf(x[0])>=0?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><h2 class="sec"><span>Objectif et sauvegarde</span></h2><div class="row"><button id="goal">Objectif annuel : '+(me().goal||50)+'</button><button id="bk">⬇️ Sauvegarder mes données</button></div><h2 class="sec"><span>Données</span></h2><div class="row"><button id="imp">Importer des films (Letterboxd ou liste)</button><button id="rm">Relancer la recherche des affiches</button></div><div class="row" style="margin-top:8px"><button id="cc">Changer mon code</button><button id="rs">Restaurer une sauvegarde</button><input type="file" id="rsf" accept=".json" hidden></div><p style="font-size:11px;margin-top:24px">Version de l’app : 13 déc. 2026 · build 32 (iPhone : sans mouvement latéral, onglet En cours, design plus simple). Affiches et données : TMDB. Streaming : JustWatch. Ce produit utilise l’API TMDB mais n’est ni approuvé ni certifié par TMDB.</p></div>'}
 
 var det={},res=[],pick=null,openId=null,openOwner=null,imp=false,bothList=[];
 function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
@@ -396,8 +427,9 @@ function card(i,pid,who){
   var o=profiles[pid],prog=(i.mt==='tv'&&(i.ns||sw(i)))?'<span class="pr">S'+sw(i)+(i.ns?'/'+i.ns:'')+'</span>':'';
   return '<div class="it" data-open="'+i.id+'" data-pid="'+pid+'">'+(i.p?'<div class="po" style="background:#222 url(https://image.tmdb.org/t/p/w342'+i.p+') center/cover" title="'+esc(i.t)+'"></div>':'<div class="po" style="'+poster(i.t)+'" title="'+esc(i.t)+'">'+esc(i.t)+'</div>')+
   (who&&o?'<span class="who" style="background:'+o.c1+'">'+esc(o.emoji)+'</span>':'')+(i.fav?'<div class="act"><span>⭐</span></div>':'')+prog+pastille(i)+(pid===meId&&i.s!=='seen'?'<span class="qv" data-qv="'+i.id+'">✓</span>':'')+'<div class="rt">'+stars(i,false)+'</div></div>'}
+function sheetStatus(){return page==='profile'&&viewId===meId&&(bigTab==='want'||bigTab==='cur')?bigTab:'seen'}
 function sheetView(){
-  return '<div class="sheet" id="sh"><div><b style="color:var(--wh);font-size:16px">'+(fixId?'Corriger la fiche':'Ajouter')+'</b><input id="q" placeholder="Tape un titre, puis Entrée pour l’ajouter" autocomplete="off" enterkeyhint="send"><div id="res"></div><div id="sgb"></div><div class="row"><select id="s"><option value="seen">Déjà vu</option><option value="cur">En cours</option><option value="want">À voir</option></select><select id="r"><option value="0">Sans note</option><option value="1">♥</option><option value="2">♥♥</option><option value="3">♥♥♥</option><option value="4">♥♥♥♥</option><option value="5">♥♥♥♥♥</option></select></div><select id="k"><option value="f">Si introuvable : Film</option><option value="a">Si introuvable : Dessin animé</option><option value="s">Si introuvable : Série</option></select><button class="p" id="ad">Ajouter</button><button id="cx">Annuler</button></div></div>'}
+  return '<div class="sheet" id="sh"><div><b style="color:var(--wh);font-size:16px">'+(fixId?'Corriger la fiche':'Ajouter')+'</b><input id="q" placeholder="Tape un titre, puis Entrée pour l’ajouter" autocomplete="off" enterkeyhint="send"><div id="res"></div><div id="sgb"></div><div class="row"><select id="s">'+[['seen','Déjà vu'],['cur','En cours'],['want','À voir']].map(function(x){return '<option value="'+x[0]+'"'+(x[0]===sheetStatus()?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><select id="r"><option value="0">Sans note</option><option value="1">♥</option><option value="2">♥♥</option><option value="3">♥♥♥</option><option value="4">♥♥♥♥</option><option value="5">♥♥♥♥♥</option></select></div><select id="k"><option value="f">Si introuvable : Film</option><option value="a">Si introuvable : Dessin animé</option><option value="s">Si introuvable : Série</option></select><button class="p" id="ad">Ajouter</button><button id="cx">Annuler</button></div></div>'}
 function importView(){
   return '<div class="sheet" id="im"><div><b style="color:var(--wh);font-size:16px">Importer</b><div>Fichier Letterboxd (.csv) ou liste de titres, un par ligne.</div><input type="file" id="fl" accept=".csv,.txt,text/csv"><textarea id="ta" rows="5" placeholder="Interstellar&#10;Inception"></textarea><div class="row"><select id="is"><option value="seen">Déjà vus</option><option value="want">À voir</option><option value="like">❤ Films likés (favoris)</option></select><select id="ik"><option value="f">Films</option><option value="a">Dessins animés</option><option value="s">Séries</option></select></div><button class="p" id="go2">Importer</button><button id="cx2">Annuler</button></div></div>'}
 function detailView(){
@@ -635,14 +667,14 @@ function profileView(){
   var cnt=function(k){return items.filter(function(i){return i.k===k&&i.s==='seen'}).length};
   var yy=items.filter(function(i){return i.s==='seen'&&new Date(i.d||i.ts).getFullYear()===yr}).length;
   var nW=items.filter(function(i){return i.s==='want'}).length;
-  function lst(k){return items.filter(function(i){return (!fq||norm(i.t).indexOf(norm(fq))>=0)&&i.k===k&&(bigTab==='want'?i.s==='want':vsub==='fav'?i.fav:i.s===vsub)})}
+  function lst(k){return items.filter(function(i){return (!fq||norm(i.t).indexOf(norm(fq))>=0)&&i.k===k&&(bigTab==='want'?i.s==='want':bigTab==='cur'?i.s==='cur':vsub==='fav'?i.fav:i.s===vsub)})}
   var h='<div class="ban" style="background:linear-gradient(120deg,'+v.c1+','+v.c2+')"></div><div class="wrap"><div class="top"><div class="av" style="background:linear-gradient(120deg,'+v.c2+','+v.c1+')">'+esc(v.emoji)+'</div><div class="nm">'+esc(v.pseudo)+'</div>'+(mine?'<button id="edit">Modifier le profil</button>':'')+'</div>'+
   '<div class="stats"><div><b>'+cnt('f')+'</b>Films</div><div><b>'+cnt('a')+'</b>Dessins animés</div><div><b>'+cnt('s')+'</b>Séries</div><div><b>'+yy+'</b>Cette année</div><div><b>'+nW+'</b>À voir</div></div>';
   var fav=items.filter(function(i){return i.fav}).slice(0,10);
   h+='<h2 class="sec"><span>Favoris</span>'+(mine?'<b><button id="shf">📤 Partager</button></b>':'')+'</h2>'+(fav.length?'<div class="hs">'+fav.map(function(i){return card(i,v.id)}).join('')+'</div>':'<div class="empty">Aucun favori. Ouvre une affiche et touche ☆ Favori.</div>');
-  h+='<h2 class="sec"><span>Journal</span>'+(mine?'<b><button id="shy">📤 Mon récap '+yr+'</button></b>':'')+'</h2><div class="big">'+[['seen','Déjà vu',items.length-nW],['want','À voir',nW]].map(function(x){return '<button data-big="'+x[0]+'" class="'+(bigTab===x[0]?'on':'')+'">'+x[1]+'<small>'+x[2]+'</small></button>'}).join('')+'</div>'+
+  h+='<h2 class="sec"><span>Journal</span>'+(mine?'<b><button id="shy">📤 Mon récap '+yr+'</button></b>':'')+'</h2><div class="big">'+[['seen','Déjà vu',items.filter(function(i){return i.s==='seen'||i.s==='paused'}).length],['cur','En cours',items.filter(function(i){return i.s==='cur'}).length],['want','À voir',nW]].map(function(x){return '<button data-big="'+x[0]+'" class="'+(bigTab===x[0]?'on':'')+'">'+x[1]+'<small>'+x[2]+'</small></button>'}).join('')+'</div>'+
   '<div class="ctabs">'+CATS.map(function(c){return '<button data-mt="'+c[0]+'" class="'+(mobTab===c[0]?'on':'')+'">'+c[1]+' <small>'+lst(c[0]).length+'</small></button>'}).join('')+'</div>'+
-  '<div class="bar">'+(bigTab==='seen'?'<div class="tabs">'+[['seen','Vus'],['cur','En cours'],['paused','Arrêtés'],['fav','⭐ Favoris']].map(function(x){return '<button data-vs="'+x[0]+'" class="'+(vsub===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>':'')+
+  '<div class="bar">'+(bigTab==='seen'?'<div class="tabs">'+[['seen','Vus'],['paused','Arrêtés'],['fav','⭐ Favoris']].map(function(x){return '<button data-vs="'+x[0]+'" class="'+(vsub===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>':'')+
   (!mine?'<button id="cpall">📥 Copier toute sa liste dans mon À voir</button>':'')+'<button id="selb" class="'+(selMode?'on':'')+'">☑ '+(selMode?'Terminer':'Sélectionner')+'</button><input id="fq" class="fq" placeholder="🔍 Rechercher…" value="'+esc(fq)+'"><select id="sort"><option value="recent">Récents</option><option value="az">A → Z</option><option value="best">Meilleures notes</option><option value="worst">Pires notes</option><option value="year">Année de sortie</option><option value="seen">Dernier vu</option></select>'+(bigTab==='want'?'<button id="rnd">🎲 Au hasard</button>':'')+(bigTab==='want'&&mine?'<button id="plt" class="'+(onlyPlat?'on':'')+'">📺 Mes plateformes</button>':'')+'</div>';
   var k=mobTab,l=lst(k),cn={};if(onlyPlat&&bigTab==='want'&&mine)l=l.filter(function(i){return onPlat(i,me())});l.forEach(function(i){if(i.u)cn[i.u]=(cn[i.u]||0)+1});
   var us=Object.keys(cn).sort(function(a,b){return cn[b]-cn[a]}),cu=cn[sub[k]]?sub[k]:'';if(cu)l=l.filter(function(i){return i.u===cu});
